@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.agriculture.mapper.LandAerialSprayMapper">
+    
+    <resultMap type="LandAerialSpray" id="LandAerialSprayResult">
+        <result property="aerialSprayId"    column="aerial_spray_id"    />
+        <result property="landId"    column="land_id"    />
+        <result property="landName"    column="land_name"    />
+        <result property="sprayTimes"    column="spray_times"    />
+        <result property="operationDateStart"    column="operation_date_start"    />
+        <result property="operationDateEnd"    column="operation_date_end"    />
+        <result property="materialId"    column="material_id"    />
+        <result property="pesticideName"    column="pesticide_name"    />
+        <result property="pesticideAmount"    column="pesticide_amount"    />
+        <result property="isDilution"    column="is_dilution"    />
+        <result property="dilutionImages"    column="dilution_images"    />
+        <result property="sprayTool"    column="spray_tool"    />
+        <result property="waterAmount"    column="water_amount"    />
+        <result property="operatorName"    column="operator_name"    />
+        <result property="operatorPhone"    column="operator_phone"    />
+        <result property="supervisorName"    column="supervisor_name"    />
+        <result property="sprayImages"    column="spray_images"    />
+        <result property="actualArea"    column="actual_area"    />
+        <result property="remark"    column="remark"    />
+        <result property="companyId"    column="company_id"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectLandAerialSprayVo">
+        select aerial_spray_id, land_id, land_name, spray_times, operation_date_start, operation_date_end, material_id, pesticide_name, pesticide_amount, is_dilution, dilution_images, spray_tool, water_amount, operator_name, operator_phone, supervisor_name, spray_images, actual_area, remark, company_id, del_flag, create_by, create_time, update_by, update_time from land_aerial_spray
+    </sql>
+
+    <select id="selectLandAerialSprayList" parameterType="LandAerialSpray" resultMap="LandAerialSprayResult">
+        <include refid="selectLandAerialSprayVo"/>
+        <where>  
+            del_flag = '0'
+            <if test="companyId != null">
+                AND company_id = #{companyId}
+            </if>
+            <if test="landName != null and landName != ''">
+                AND land_name like concat('%', #{landName}, '%')
+            </if>
+        </where>
+        order by aerial_spray_id desc
+    </select>
+    
+    <select id="selectLandAerialSprayById" parameterType="Long" resultMap="LandAerialSprayResult">
+        <include refid="selectLandAerialSprayVo"/>
+        where aerial_spray_id = #{aerialSprayId} and del_flag = '0'
+    </select>
+        
+    <insert id="insertLandAerialSpray" parameterType="LandAerialSpray" useGeneratedKeys="true" keyProperty="aerialSprayId">
+        insert into land_aerial_spray
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="landId != null">land_id,</if>
+            <if test="landName != null and landName != ''">land_name,</if>
+            <if test="sprayTimes != null">spray_times,</if>
+            <if test="operationDateStart != null">operation_date_start,</if>
+            <if test="operationDateEnd != null">operation_date_end,</if>
+            <if test="materialId != null">material_id,</if>
+            <if test="pesticideName != null and pesticideName != ''">pesticide_name,</if>
+            <if test="pesticideAmount != null">pesticide_amount,</if>
+            <if test="isDilution != null and isDilution != ''">is_dilution,</if>
+            <if test="dilutionImages != null and dilutionImages != ''">dilution_images,</if>
+            <if test="sprayTool != null and sprayTool != ''">spray_tool,</if>
+            <if test="waterAmount != null">water_amount,</if>
+            <if test="operatorName != null and operatorName != ''">operator_name,</if>
+            <if test="operatorPhone != null and operatorPhone != ''">operator_phone,</if>
+            <if test="supervisorName != null and supervisorName != ''">supervisor_name,</if>
+            <if test="sprayImages != null and sprayImages != ''">spray_images,</if>
+            <if test="actualArea != null">actual_area,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="companyId != null">company_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="landId != null">#{landId},</if>
+            <if test="landName != null and landName != ''">#{landName},</if>
+            <if test="sprayTimes != null">#{sprayTimes},</if>
+            <if test="operationDateStart != null">#{operationDateStart},</if>
+            <if test="operationDateEnd != null">#{operationDateEnd},</if>
+            <if test="materialId != null">#{materialId},</if>
+            <if test="pesticideName != null and pesticideName != ''">#{pesticideName},</if>
+            <if test="pesticideAmount != null">#{pesticideAmount},</if>
+            <if test="isDilution != null and isDilution != ''">#{isDilution},</if>
+            <if test="dilutionImages != null and dilutionImages != ''">#{dilutionImages},</if>
+            <if test="sprayTool != null and sprayTool != ''">#{sprayTool},</if>
+            <if test="waterAmount != null">#{waterAmount},</if>
+            <if test="operatorName != null and operatorName != ''">#{operatorName},</if>
+            <if test="operatorPhone != null and operatorPhone != ''">#{operatorPhone},</if>
+            <if test="supervisorName != null and supervisorName != ''">#{supervisorName},</if>
+            <if test="sprayImages != null and sprayImages != ''">#{sprayImages},</if>
+            <if test="actualArea != null">#{actualArea},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="companyId != null">#{companyId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLandAerialSpray" parameterType="LandAerialSpray">
+        update land_aerial_spray
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="landId != null">land_id = #{landId},</if>
+            <if test="landName != null and landName != ''">land_name = #{landName},</if>
+            <if test="sprayTimes != null">spray_times = #{sprayTimes},</if>
+            <if test="operationDateStart != null">operation_date_start = #{operationDateStart},</if>
+            <if test="operationDateEnd != null">operation_date_end = #{operationDateEnd},</if>
+            <if test="materialId != null">material_id = #{materialId},</if>
+            <if test="pesticideName != null and pesticideName != ''">pesticide_name = #{pesticideName},</if>
+            <if test="pesticideAmount != null">pesticide_amount = #{pesticideAmount},</if>
+            <if test="isDilution != null and isDilution != ''">is_dilution = #{isDilution},</if>
+            <if test="dilutionImages != null and dilutionImages != ''">dilution_images = #{dilutionImages},</if>
+            <if test="sprayTool != null and sprayTool != ''">spray_tool = #{sprayTool},</if>
+            <if test="waterAmount != null">water_amount = #{waterAmount},</if>
+            <if test="operatorName != null and operatorName != ''">operator_name = #{operatorName},</if>
+            <if test="operatorPhone != null and operatorPhone != ''">operator_phone = #{operatorPhone},</if>
+            <if test="supervisorName != null and supervisorName != ''">supervisor_name = #{supervisorName},</if>
+            <if test="sprayImages != null and sprayImages != ''">spray_images = #{sprayImages},</if>
+            <if test="actualArea != null">actual_area = #{actualArea},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+        </trim>
+        where aerial_spray_id = #{aerialSprayId}
+    </update>
+
+    <delete id="deleteLandAerialSprayById" parameterType="Long">
+        delete from land_aerial_spray where aerial_spray_id = #{aerialSprayId}
+    </delete>
+
+    <delete id="deleteLandAerialSprayByIds" parameterType="String">
+        delete from land_aerial_spray where aerial_spray_id in 
+        <foreach item="aerialSprayId" collection="array" open="(" separator="," close=")">
+            #{aerialSprayId}
+        </foreach>
+    </delete>
+</mapper>

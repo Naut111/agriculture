@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.agriculture.mapper.CropYieldRecordMapper">
+    
+    <resultMap type="CropYieldRecord" id="CropYieldRecordResult">
+        <result property="yieldRecordId"    column="yield_record_id"    />
+        <result property="landId"    column="land_id"    />
+        <result property="landName"    column="land_name"    />
+        <result property="zoneCount"    column="zone_count"    />
+        <result property="yieldPerMu"    column="yield_per_mu"    />
+        <result property="yieldPerHectare"    column="yield_per_hectare"    />
+        <result property="grainsPerEar"    column="grains_per_ear"    />
+        <result property="hundredGrainWeight"    column="hundred_grain_weight"    />
+        <result property="effectiveEarsPerMu"    column="effective_ears_per_mu"    />
+        <result property="moistureContent"    column="moisture_content"    />
+        <result property="surveyor"    column="surveyor"    />
+        <result property="surveyDate"    column="survey_date"    />
+        <result property="remark"    column="remark"    />
+        <result property="companyId"    column="company_id"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <collection property="zones" ofType="CropYieldRecordZone">
+            <id property="zoneId" column="zone_id" />
+            <result property="yieldRecordId" column="yield_record_id" />
+            <result property="zoneName" column="zone_name" />
+            <result property="effectiveEars" column="effective_ears" />
+            <result property="sortOrder" column="sort_order" />
+        </collection>
+    </resultMap>
+
+    <sql id="selectCropYieldRecordVo">
+        select r.yield_record_id, r.land_id, r.land_name, r.zone_count, r.yield_per_mu, r.yield_per_hectare, r.grains_per_ear, r.hundred_grain_weight, r.effective_ears_per_mu, r.moisture_content, r.surveyor, r.survey_date, r.remark, r.company_id, r.del_flag, r.create_by, r.create_time, r.update_by, r.update_time
+        from crop_yield_record r
+    </sql>
+
+    <select id="selectCropYieldRecordList" parameterType="CropYieldRecord" resultMap="CropYieldRecordResult">
+        <include refid="selectCropYieldRecordVo"/>
+        <where>  
+            r.del_flag = '0'
+            <if test="companyId != null">
+                AND r.company_id = #{companyId}
+            </if>
+            <if test="landName != null and landName != ''">
+                AND r.land_name like concat('%', #{landName}, '%')
+            </if>
+        </where>
+        order by r.yield_record_id desc
+    </select>
+    
+    <select id="selectCropYieldRecordById" parameterType="Long" resultMap="CropYieldRecordResult">
+        select r.yield_record_id, r.land_id, r.land_name, r.zone_count, r.yield_per_mu, r.yield_per_hectare, r.grains_per_ear, r.hundred_grain_weight, r.effective_ears_per_mu, r.moisture_content, r.surveyor, r.survey_date, r.remark, r.company_id, r.del_flag, r.create_by, r.create_time, r.update_by, r.update_time,
+               z.zone_id, z.yield_record_id, z.zone_name, z.effective_ears, z.sort_order
+        from crop_yield_record r
+        left join crop_yield_record_zone z on r.yield_record_id = z.yield_record_id
+        where r.yield_record_id = #{yieldRecordId} and r.del_flag = '0'
+        order by z.sort_order
+    </select>
+        
+    <insert id="insertCropYieldRecord" parameterType="CropYieldRecord" useGeneratedKeys="true" keyProperty="yieldRecordId">
+        insert into crop_yield_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="landId != null">land_id,</if>
+            <if test="landName != null and landName != ''">land_name,</if>
+            <if test="zoneCount != null">zone_count,</if>
+            <if test="yieldPerMu != null">yield_per_mu,</if>
+            <if test="yieldPerHectare != null">yield_per_hectare,</if>
+            <if test="grainsPerEar != null">grains_per_ear,</if>
+            <if test="hundredGrainWeight != null">hundred_grain_weight,</if>
+            <if test="effectiveEarsPerMu != null">effective_ears_per_mu,</if>
+            <if test="moistureContent != null">moisture_content,</if>
+            <if test="surveyor != null and surveyor != ''">surveyor,</if>
+            <if test="surveyDate != null">survey_date,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="companyId != null">company_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="landId != null">#{landId},</if>
+            <if test="landName != null and landName != ''">#{landName},</if>
+            <if test="zoneCount != null">#{zoneCount},</if>
+            <if test="yieldPerMu != null">#{yieldPerMu},</if>
+            <if test="yieldPerHectare != null">#{yieldPerHectare},</if>
+            <if test="grainsPerEar != null">#{grainsPerEar},</if>
+            <if test="hundredGrainWeight != null">#{hundredGrainWeight},</if>
+            <if test="effectiveEarsPerMu != null">#{effectiveEarsPerMu},</if>
+            <if test="moistureContent != null">#{moistureContent},</if>
+            <if test="surveyor != null and surveyor != ''">#{surveyor},</if>
+            <if test="surveyDate != null">#{surveyDate},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="companyId != null">#{companyId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCropYieldRecord" parameterType="CropYieldRecord">
+        update crop_yield_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="landId != null">land_id = #{landId},</if>
+            <if test="landName != null and landName != ''">land_name = #{landName},</if>
+            <if test="zoneCount != null">zone_count = #{zoneCount},</if>
+            <if test="yieldPerMu != null">yield_per_mu = #{yieldPerMu},</if>
+            <if test="yieldPerHectare != null">yield_per_hectare = #{yieldPerHectare},</if>
+            <if test="grainsPerEar != null">grains_per_ear = #{grainsPerEar},</if>
+            <if test="hundredGrainWeight != null">hundred_grain_weight = #{hundredGrainWeight},</if>
+            <if test="effectiveEarsPerMu != null">effective_ears_per_mu = #{effectiveEarsPerMu},</if>
+            <if test="moistureContent != null">moisture_content = #{moistureContent},</if>
+            <if test="surveyor != null and surveyor != ''">surveyor = #{surveyor},</if>
+            <if test="surveyDate != null">survey_date = #{surveyDate},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+        </trim>
+        where yield_record_id = #{yieldRecordId}
+    </update>
+
+    <delete id="deleteCropYieldRecordById" parameterType="Long">
+        delete from crop_yield_record where yield_record_id = #{yieldRecordId}
+    </delete>
+
+    <delete id="deleteCropYieldRecordByIds" parameterType="String">
+        delete from crop_yield_record where yield_record_id in 
+        <foreach item="yieldRecordId" collection="array" open="(" separator="," close=")">
+            #{yieldRecordId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteCropYieldRecordZoneByParentId" parameterType="Long">
+        delete from crop_yield_record_zone where yield_record_id = #{yieldRecordId}
+    </delete>
+
+    <delete id="deleteCropYieldRecordZone" parameterType="Long">
+        delete from crop_yield_record_zone where zone_id in 
+        <foreach item="zoneId" collection="array" open="(" separator="," close=")">
+            #{zoneId}
+        </foreach>
+    </delete>
+
+    <insert id="insertCropYieldRecordZone" parameterType="CropYieldRecordZone" useGeneratedKeys="true" keyProperty="zoneId">
+        insert into crop_yield_record_zone
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="yieldRecordId != null">yield_record_id,</if>
+            <if test="zoneName != null and zoneName != ''">zone_name,</if>
+            <if test="effectiveEars != null">effective_ears,</if>
+            <if test="sortOrder != null">sort_order,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="yieldRecordId != null">#{yieldRecordId},</if>
+            <if test="zoneName != null and zoneName != ''">#{zoneName},</if>
+            <if test="effectiveEars != null">#{effectiveEars},</if>
+            <if test="sortOrder != null">#{sortOrder},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCropYieldRecordZone" parameterType="CropYieldRecordZone">
+        update crop_yield_record_zone
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="yieldRecordId != null">yield_record_id = #{yieldRecordId},</if>
+            <if test="zoneName != null and zoneName != ''">zone_name = #{zoneName},</if>
+            <if test="effectiveEars != null">effective_ears = #{effectiveEars},</if>
+            <if test="sortOrder != null">sort_order = #{sortOrder},</if>
+        </trim>
+        where zone_id = #{zoneId}
+    </update>
+</mapper>

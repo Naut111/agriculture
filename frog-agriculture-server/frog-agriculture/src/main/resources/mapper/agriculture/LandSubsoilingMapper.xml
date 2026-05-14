@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.agriculture.mapper.LandSubsoilingMapper">
+    
+    <resultMap type="LandSubsoiling" id="LandSubsoilingResult">
+        <result property="subsoilingId"    column="subsoiling_id"    />
+        <result property="landId"    column="land_id"    />
+        <result property="landName"    column="land_name"    />
+        <result property="startDate"    column="start_date"    />
+        <result property="endDate"    column="end_date"    />
+        <result property="subsoilingDepth"    column="subsoiling_depth"    />
+        <result property="isCompact"    column="is_compact"    />
+        <result property="operatorName"    column="operator_name"    />
+        <result property="operatorPhone"    column="operator_phone"    />
+        <result property="supervisorName"    column="supervisor_name"    />
+        <result property="subsoilingImages"    column="subsoiling_images"    />
+        <result property="actualArea"    column="actual_area"    />
+        <result property="remark"    column="remark"    />
+        <result property="companyId"    column="company_id"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectLandSubsoilingVo">
+        select subsoiling_id, land_id, land_name, start_date, end_date, subsoiling_depth, is_compact, operator_name, operator_phone, supervisor_name, subsoiling_images, actual_area, remark, company_id, del_flag, create_by, create_time, update_by, update_time from land_subsoiling
+    </sql>
+
+    <select id="selectLandSubsoilingList" parameterType="LandSubsoiling" resultMap="LandSubsoilingResult">
+        <include refid="selectLandSubsoilingVo"/>
+        <where>  
+            del_flag = '0'
+            <if test="landId != null"> AND land_id = #{landId}</if>
+            <if test="landName != null and landName != ''"> AND land_name like concat('%', #{landName}, '%')</if>
+            <if test="startDate != null"> AND start_date &gt;= #{startDate}</if>
+            <if test="endDate != null"> AND end_date &lt;= #{endDate}</if>
+            <if test="isCompact != null and isCompact != ''"> AND is_compact = #{isCompact}</if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+    
+    <select id="selectLandSubsoilingById" parameterType="Long" resultMap="LandSubsoilingResult">
+        <include refid="selectLandSubsoilingVo"/>
+        where subsoiling_id = #{subsoilingId}
+    </select>
+    
+    <insert id="insertLandSubsoiling" parameterType="LandSubsoiling" useGeneratedKeys="true" keyProperty="subsoilingId">
+        insert into land_subsoiling
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="landId != null">land_id,</if>
+            <if test="landName != null and landName != ''">land_name,</if>
+            <if test="startDate != null">start_date,</if>
+            <if test="endDate != null">end_date,</if>
+            <if test="subsoilingDepth != null">subsoiling_depth,</if>
+            <if test="isCompact != null and isCompact != ''">is_compact,</if>
+            <if test="operatorName != null and operatorName != ''">operator_name,</if>
+            <if test="operatorPhone != null and operatorPhone != ''">operator_phone,</if>
+            <if test="supervisorName != null and supervisorName != ''">supervisor_name,</if>
+            <if test="subsoilingImages != null and subsoilingImages != ''">subsoiling_images,</if>
+            <if test="actualArea != null">actual_area,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="companyId != null">company_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="landId != null">#{landId},</if>
+            <if test="landName != null and landName != ''">#{landName},</if>
+            <if test="startDate != null">#{startDate},</if>
+            <if test="endDate != null">#{endDate},</if>
+            <if test="subsoilingDepth != null">#{subsoilingDepth},</if>
+            <if test="isCompact != null and isCompact != ''">#{isCompact},</if>
+            <if test="operatorName != null and operatorName != ''">#{operatorName},</if>
+            <if test="operatorPhone != null and operatorPhone != ''">#{operatorPhone},</if>
+            <if test="supervisorName != null and supervisorName != ''">#{supervisorName},</if>
+            <if test="subsoilingImages != null and subsoilingImages != ''">#{subsoilingImages},</if>
+            <if test="actualArea != null">#{actualArea},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="companyId != null">#{companyId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLandSubsoiling" parameterType="LandSubsoiling">
+        update land_subsoiling
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="landId != null">land_id = #{landId},</if>
+            <if test="landName != null and landName != ''">land_name = #{landName},</if>
+            <if test="startDate != null">start_date = #{startDate},</if>
+            <if test="endDate != null">end_date = #{endDate},</if>
+            <if test="subsoilingDepth != null">subsoiling_depth = #{subsoilingDepth},</if>
+            <if test="isCompact != null and isCompact != ''">is_compact = #{isCompact},</if>
+            <if test="operatorName != null and operatorName != ''">operator_name = #{operatorName},</if>
+            <if test="operatorPhone != null and operatorPhone != ''">operator_phone = #{operatorPhone},</if>
+            <if test="supervisorName != null and supervisorName != ''">supervisor_name = #{supervisorName},</if>
+            <if test="subsoilingImages != null and subsoilingImages != ''">subsoiling_images = #{subsoilingImages},</if>
+            <if test="actualArea != null">actual_area = #{actualArea},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+        </trim>
+        where subsoiling_id = #{subsoilingId}
+    </update>
+
+    <delete id="deleteLandSubsoilingById" parameterType="Long">
+        update land_subsoiling set del_flag = '2' where subsoiling_id = #{subsoilingId}
+    </delete>
+
+    <delete id="deleteLandSubsoilingByIds" parameterType="String">
+        update land_subsoiling set del_flag = '2' where subsoiling_id in 
+        <foreach item="subsoilingId" collection="array" open="(" separator="," close=")">
+            #{subsoilingId}
+        </foreach>
+    </delete>
+</mapper>

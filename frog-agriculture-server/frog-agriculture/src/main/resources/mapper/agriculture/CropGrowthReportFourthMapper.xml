@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.agriculture.mapper.CropGrowthReportFourthMapper">
+    
+    <resultMap type="CropGrowthReportFourth" id="CropGrowthReportFourthResult">
+        <result property="reportFourthId"    column="report_fourth_id"    />
+        <result property="landId"    column="land_id"    />
+        <result property="landName"    column="land_name"    />
+        <result property="maturity"    column="maturity"    />
+        <result property="naturalDisasterName"    column="natural_disaster_name"    />
+        <result property="naturalDisasterArea"    column="natural_disaster_area"    />
+        <result property="diseaseName"    column="disease_name"    />
+        <result property="diseaseArea"    column="disease_area"    />
+        <result property="pestName"    column="pest_name"    />
+        <result property="pestArea"    column="pest_area"    />
+        <result property="yieldEstimate"    column="yield_estimate"    />
+        <result property="yieldReducePercent"    column="yield_reduce_percent"    />
+        <result property="surveyor"    column="surveyor"    />
+        <result property="surveyDate"    column="survey_date"    />
+        <result property="remark"    column="remark"    />
+        <result property="images"    column="images"    />
+        <result property="companyId"    column="company_id"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectCropGrowthReportFourthVo">
+        select report_fourth_id, land_id, land_name, maturity, natural_disaster_name, natural_disaster_area, disease_name, disease_area, pest_name, pest_area, yield_estimate, yield_reduce_percent, surveyor, survey_date, remark, images, company_id, del_flag, create_by, create_time, update_by, update_time
+        from crop_growth_report_fourth
+    </sql>
+
+    <select id="selectCropGrowthReportFourthList" parameterType="CropGrowthReportFourth" resultMap="CropGrowthReportFourthResult">
+        <include refid="selectCropGrowthReportFourthVo"/>
+        <where>  
+            del_flag = '0'
+            <if test="companyId != null">
+                AND company_id = #{companyId}
+            </if>
+            <if test="landName != null and landName != ''">
+                AND land_name like concat('%', #{landName}, '%')
+            </if>
+        </where>
+        order by report_fourth_id desc
+    </select>
+    
+    <select id="selectCropGrowthReportFourthById" parameterType="Long" resultMap="CropGrowthReportFourthResult">
+        <include refid="selectCropGrowthReportFourthVo"/>
+        where report_fourth_id = #{reportFourthId} and del_flag = '0'
+    </select>
+        
+    <insert id="insertCropGrowthReportFourth" parameterType="CropGrowthReportFourth" useGeneratedKeys="true" keyProperty="reportFourthId">
+        insert into crop_growth_report_fourth
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="landId != null">land_id,</if>
+            <if test="landName != null and landName != ''">land_name,</if>
+            <if test="maturity != null and maturity != ''">maturity,</if>
+            <if test="naturalDisasterName != null and naturalDisasterName != ''">natural_disaster_name,</if>
+            <if test="naturalDisasterArea != null">natural_disaster_area,</if>
+            <if test="diseaseName != null and diseaseName != ''">disease_name,</if>
+            <if test="diseaseArea != null">disease_area,</if>
+            <if test="pestName != null and pestName != ''">pest_name,</if>
+            <if test="pestArea != null">pest_area,</if>
+            <if test="yieldEstimate != null and yieldEstimate != ''">yield_estimate,</if>
+            <if test="yieldReducePercent != null">yield_reduce_percent,</if>
+            <if test="surveyor != null and surveyor != ''">surveyor,</if>
+            <if test="surveyDate != null">survey_date,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="images != null and images != ''">images,</if>
+            <if test="companyId != null">company_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="landId != null">#{landId},</if>
+            <if test="landName != null and landName != ''">#{landName},</if>
+            <if test="maturity != null and maturity != ''">#{maturity},</if>
+            <if test="naturalDisasterName != null and naturalDisasterName != ''">#{naturalDisasterName},</if>
+            <if test="naturalDisasterArea != null">#{naturalDisasterArea},</if>
+            <if test="diseaseName != null and diseaseName != ''">#{diseaseName},</if>
+            <if test="diseaseArea != null">#{diseaseArea},</if>
+            <if test="pestName != null and pestName != ''">#{pestName},</if>
+            <if test="pestArea != null">#{pestArea},</if>
+            <if test="yieldEstimate != null and yieldEstimate != ''">#{yieldEstimate},</if>
+            <if test="yieldReducePercent != null">#{yieldReducePercent},</if>
+            <if test="surveyor != null and surveyor != ''">#{surveyor},</if>
+            <if test="surveyDate != null">#{surveyDate},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="images != null and images != ''">#{images},</if>
+            <if test="companyId != null">#{companyId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCropGrowthReportFourth" parameterType="CropGrowthReportFourth">
+        update crop_growth_report_fourth
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="landId != null">land_id = #{landId},</if>
+            <if test="landName != null and landName != ''">land_name = #{landName},</if>
+            <if test="maturity != null and maturity != ''">maturity = #{maturity},</if>
+            <if test="naturalDisasterName != null and naturalDisasterName != ''">natural_disaster_name = #{naturalDisasterName},</if>
+            <if test="naturalDisasterArea != null">natural_disaster_area = #{naturalDisasterArea},</if>
+            <if test="diseaseName != null and diseaseName != ''">disease_name = #{diseaseName},</if>
+            <if test="diseaseArea != null">disease_area = #{diseaseArea},</if>
+            <if test="pestName != null and pestName != ''">pest_name = #{pestName},</if>
+            <if test="pestArea != null">pest_area = #{pestArea},</if>
+            <if test="yieldEstimate != null and yieldEstimate != ''">yield_estimate = #{yieldEstimate},</if>
+            <if test="yieldReducePercent != null">yield_reduce_percent = #{yieldReducePercent},</if>
+            <if test="surveyor != null and surveyor != ''">surveyor = #{surveyor},</if>
+            <if test="surveyDate != null">survey_date = #{surveyDate},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+            <if test="images != null and images != ''">images = #{images},</if>
+        </trim>
+        where report_fourth_id = #{reportFourthId}
+    </update>
+
+    <delete id="deleteCropGrowthReportFourthById" parameterType="Long">
+        delete from crop_growth_report_fourth where report_fourth_id = #{reportFourthId}
+    </delete>
+
+    <delete id="deleteCropGrowthReportFourthByIds" parameterType="String">
+        delete from crop_growth_report_fourth where report_fourth_id in 
+        <foreach item="reportFourthId" collection="array" open="(" separator="," close=")">
+            #{reportFourthId}
+        </foreach>
+    </delete>
+</mapper>

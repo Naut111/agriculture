@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.agriculture.mapper.LandSowingMapper">
+    
+    <resultMap type="LandSowing" id="LandSowingResult">
+        <result property="sowingId"    column="sowing_id"    />
+        <result property="landId"    column="land_id"    />
+        <result property="landName"    column="land_name"    />
+        <result property="machineId"    column="machine_id"    />
+        <result property="machineName"    column="machine_name"    />
+        <result property="sowingStartDate"    column="sowing_start_date"    />
+        <result property="sowingEndDate"    column="sowing_end_date"    />
+        <result property="machineType"    column="machine_type"    />
+        <result property="machineNumber"    column="machine_number"    />
+        <result property="operatorName"    column="operator_name"    />
+        <result property="operatorPhone"    column="operator_phone"    />
+        <result property="testStatus"    column="test_status"    />
+        <result property="supervisorName"    column="supervisor_name"    />
+        <result property="sowingImages"    column="sowing_images"    />
+        <result property="actualArea"    column="actual_area"    />
+        <result property="remark"    column="remark"    />
+        <result property="companyId"    column="company_id"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectLandSowingVo">
+        select sowing_id, land_id, land_name, machine_id, machine_name, sowing_start_date, sowing_end_date, machine_type, machine_number, operator_name, operator_phone, test_status, supervisor_name, sowing_images, actual_area, remark, company_id, del_flag, create_by, create_time, update_by, update_time from land_sowing
+    </sql>
+
+    <select id="selectLandSowingList" parameterType="LandSowing" resultMap="LandSowingResult">
+        <include refid="selectLandSowingVo"/>
+        <where>  
+            del_flag = '0'
+            <if test="landId != null"> AND land_id = #{landId}</if>
+            <if test="landName != null and landName != ''"> AND land_name like concat('%', #{landName}, '%')</if>
+            <if test="machineId != null"> AND machine_id = #{machineId}</if>
+            <if test="machineName != null and machineName != ''"> AND machine_name like concat('%', #{machineName}, '%')</if>
+            <if test="machineType != null and machineType != ''"> AND machine_type = #{machineType}</if>
+            <if test="testStatus != null and testStatus != ''"> AND test_status = #{testStatus}</if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+    
+    <select id="selectLandSowingById" parameterType="Long" resultMap="LandSowingResult">
+        <include refid="selectLandSowingVo"/>
+        where sowing_id = #{sowingId}
+    </select>
+    
+    <insert id="insertLandSowing" parameterType="LandSowing" useGeneratedKeys="true" keyProperty="sowingId">
+        insert into land_sowing
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="landId != null">land_id,</if>
+            <if test="landName != null and landName != ''">land_name,</if>
+            <if test="machineId != null">machine_id,</if>
+            <if test="machineName != null and machineName != ''">machine_name,</if>
+            <if test="sowingStartDate != null">sowing_start_date,</if>
+            <if test="sowingEndDate != null">sowing_end_date,</if>
+            <if test="machineType != null and machineType != ''">machine_type,</if>
+            <if test="machineNumber != null and machineNumber != ''">machine_number,</if>
+            <if test="operatorName != null and operatorName != ''">operator_name,</if>
+            <if test="operatorPhone != null and operatorPhone != ''">operator_phone,</if>
+            <if test="testStatus != null and testStatus != ''">test_status,</if>
+            <if test="supervisorName != null and supervisorName != ''">supervisor_name,</if>
+            <if test="sowingImages != null and sowingImages != ''">sowing_images,</if>
+            <if test="actualArea != null">actual_area,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="companyId != null">company_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="landId != null">#{landId},</if>
+            <if test="landName != null and landName != ''">#{landName},</if>
+            <if test="machineId != null">#{machineId},</if>
+            <if test="machineName != null and machineName != ''">#{machineName},</if>
+            <if test="sowingStartDate != null">#{sowingStartDate},</if>
+            <if test="sowingEndDate != null">#{sowingEndDate},</if>
+            <if test="machineType != null and machineType != ''">#{machineType},</if>
+            <if test="machineNumber != null and machineNumber != ''">#{machineNumber},</if>
+            <if test="operatorName != null and operatorName != ''">#{operatorName},</if>
+            <if test="operatorPhone != null and operatorPhone != ''">#{operatorPhone},</if>
+            <if test="testStatus != null and testStatus != ''">#{testStatus},</if>
+            <if test="supervisorName != null and supervisorName != ''">#{supervisorName},</if>
+            <if test="sowingImages != null and sowingImages != ''">#{sowingImages},</if>
+            <if test="actualArea != null">#{actualArea},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="companyId != null">#{companyId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLandSowing" parameterType="LandSowing">
+        update land_sowing
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="landId != null">land_id = #{landId},</if>
+            <if test="landName != null and landName != ''">land_name = #{landName},</if>
+            <if test="machineId != null">machine_id = #{machineId},</if>
+            <if test="machineName != null and machineName != ''">machine_name = #{machineName},</if>
+            <if test="sowingStartDate != null">sowing_start_date = #{sowingStartDate},</if>
+            <if test="sowingEndDate != null">sowing_end_date = #{sowingEndDate},</if>
+            <if test="machineType != null and machineType != ''">machine_type = #{machineType},</if>
+            <if test="machineNumber != null and machineNumber != ''">machine_number = #{machineNumber},</if>
+            <if test="operatorName != null and operatorName != ''">operator_name = #{operatorName},</if>
+            <if test="operatorPhone != null and operatorPhone != ''">operator_phone = #{operatorPhone},</if>
+            <if test="testStatus != null and testStatus != ''">test_status = #{testStatus},</if>
+            <if test="supervisorName != null and supervisorName != ''">supervisor_name = #{supervisorName},</if>
+            <if test="sowingImages != null and sowingImages != ''">sowing_images = #{sowingImages},</if>
+            <if test="actualArea != null">actual_area = #{actualArea},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+        </trim>
+        where sowing_id = #{sowingId}
+    </update>
+
+    <delete id="deleteLandSowingById" parameterType="Long">
+        update land_sowing set del_flag = '2' where sowing_id = #{sowingId}
+    </delete>
+
+    <delete id="deleteLandSowingByIds" parameterType="String">
+        update land_sowing set del_flag = '2' where sowing_id in 
+        <foreach item="sowingId" collection="array" open="(" separator="," close=")">
+            #{sowingId}
+        </foreach>
+    </delete>
+</mapper>

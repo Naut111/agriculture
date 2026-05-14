@@ -1,0 +1,8 @@
+*.log
+logs/
+jdk8/
+*.jar
+*.zip
+out/
+target/
+build/

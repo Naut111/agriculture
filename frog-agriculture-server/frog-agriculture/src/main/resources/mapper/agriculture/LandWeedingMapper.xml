@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.agriculture.mapper.LandWeedingMapper">
+    
+    <resultMap type="LandWeeding" id="LandWeedingResult">
+        <result property="weedingId"    column="weeding_id"    />
+        <result property="landId"    column="land_id"    />
+        <result property="landName"    column="land_name"    />
+        <result property="weedingType"    column="weeding_type"    />
+        <result property="startDate"    column="start_date"    />
+        <result property="endDate"    column="end_date"    />
+        <result property="materialId"    column="material_id"    />
+        <result property="pesticideName"    column="pesticide_name"    />
+        <result property="pesticideAmount"    column="pesticide_amount"    />
+        <result property="isDilution"    column="is_dilution"    />
+        <result property="sprayTool"    column="spray_tool"    />
+        <result property="waterAmount"    column="water_amount"    />
+        <result property="operatorName"    column="operator_name"    />
+        <result property="operatorPhone"    column="operator_phone"    />
+        <result property="weedingImages"    column="weeding_images"    />
+        <result property="actualArea"    column="actual_area"    />
+        <result property="remark"    column="remark"    />
+        <result property="companyId"    column="company_id"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectLandWeedingVo">
+        select weeding_id, land_id, land_name, weeding_type, start_date, end_date, material_id, pesticide_name, pesticide_amount, is_dilution, spray_tool, water_amount, operator_name, operator_phone, weeding_images, actual_area, remark, company_id, del_flag, create_by, create_time, update_by, update_time from land_weeding
+    </sql>
+
+    <select id="selectLandWeedingList" parameterType="LandWeeding" resultMap="LandWeedingResult">
+        <include refid="selectLandWeedingVo"/>
+        <where>  
+            del_flag = '0'
+            <if test="landId != null"> AND land_id = #{landId}</if>
+            <if test="landName != null and landName != ''"> AND land_name like concat('%', #{landName}, '%')</if>
+            <if test="weedingType != null and weedingType != ''"> AND weeding_type = #{weedingType}</if>
+            <if test="startDate != null"> AND start_date &gt;= #{startDate}</if>
+            <if test="endDate != null"> AND end_date &lt;= #{endDate}</if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+    
+    <select id="selectLandWeedingById" parameterType="Long" resultMap="LandWeedingResult">
+        <include refid="selectLandWeedingVo"/>
+        where weeding_id = #{weedingId}
+    </select>
+    
+    <insert id="insertLandWeeding" parameterType="LandWeeding" useGeneratedKeys="true" keyProperty="weedingId">
+        insert into land_weeding
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="landId != null">land_id,</if>
+            <if test="landName != null and landName != ''">land_name,</if>
+            <if test="weedingType != null and weedingType != ''">weeding_type,</if>
+            <if test="startDate != null">start_date,</if>
+            <if test="endDate != null">end_date,</if>
+            <if test="materialId != null">material_id,</if>
+            <if test="pesticideName != null and pesticideName != ''">pesticide_name,</if>
+            <if test="pesticideAmount != null">pesticide_amount,</if>
+            <if test="isDilution != null and isDilution != ''">is_dilution,</if>
+            <if test="sprayTool != null and sprayTool != ''">spray_tool,</if>
+            <if test="waterAmount != null">water_amount,</if>
+            <if test="operatorName != null and operatorName != ''">operator_name,</if>
+            <if test="operatorPhone != null and operatorPhone != ''">operator_phone,</if>
+            <if test="weedingImages != null and weedingImages != ''">weeding_images,</if>
+            <if test="actualArea != null">actual_area,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="companyId != null">company_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="landId != null">#{landId},</if>
+            <if test="landName != null and landName != ''">#{landName},</if>
+            <if test="weedingType != null and weedingType != ''">#{weedingType},</if>
+            <if test="startDate != null">#{startDate},</if>
+            <if test="endDate != null">#{endDate},</if>
+            <if test="materialId != null">#{materialId},</if>
+            <if test="pesticideName != null and pesticideName != ''">#{pesticideName},</if>
+            <if test="pesticideAmount != null">#{pesticideAmount},</if>
+            <if test="isDilution != null and isDilution != ''">#{isDilution},</if>
+            <if test="sprayTool != null and sprayTool != ''">#{sprayTool},</if>
+            <if test="waterAmount != null">#{waterAmount},</if>
+            <if test="operatorName != null and operatorName != ''">#{operatorName},</if>
+            <if test="operatorPhone != null and operatorPhone != ''">#{operatorPhone},</if>
+            <if test="weedingImages != null and weedingImages != ''">#{weedingImages},</if>
+            <if test="actualArea != null">#{actualArea},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="companyId != null">#{companyId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLandWeeding" parameterType="LandWeeding">
+        update land_weeding
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="landId != null">land_id = #{landId},</if>
+            <if test="landName != null and landName != ''">land_name = #{landName},</if>
+            <if test="weedingType != null and weedingType != ''">weeding_type = #{weedingType},</if>
+            <if test="startDate != null">start_date = #{startDate},</if>
+            <if test="endDate != null">end_date = #{endDate},</if>
+            <if test="materialId != null">material_id = #{materialId},</if>
+            <if test="pesticideName != null and pesticideName != ''">pesticide_name = #{pesticideName},</if>
+            <if test="pesticideAmount != null">pesticide_amount = #{pesticideAmount},</if>
+            <if test="isDilution != null and isDilution != ''">is_dilution = #{isDilution},</if>
+            <if test="sprayTool != null and sprayTool != ''">spray_tool = #{sprayTool},</if>
+            <if test="waterAmount != null">water_amount = #{waterAmount},</if>
+            <if test="operatorName != null and operatorName != ''">operator_name = #{operatorName},</if>
+            <if test="operatorPhone != null and operatorPhone != ''">operator_phone = #{operatorPhone},</if>
+            <if test="weedingImages != null and weedingImages != ''">weeding_images = #{weedingImages},</if>
+            <if test="actualArea != null">actual_area = #{actualArea},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+        </trim>
+        where weeding_id = #{weedingId}
+    </update>
+
+    <delete id="deleteLandWeedingById" parameterType="Long">
+        update land_weeding set del_flag = '2' where weeding_id = #{weedingId}
+    </delete>
+
+    <delete id="deleteLandWeedingByIds" parameterType="String">
+        update land_weeding set del_flag = '2' where weeding_id in 
+        <foreach item="weedingId" collection="array" open="(" separator="," close=")">
+            #{weedingId}
+        </foreach>
+    </delete>
+</mapper>

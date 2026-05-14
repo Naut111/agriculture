@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.agriculture.mapper.CropGrowthReportThirdMapper">
+    
+    <resultMap type="CropGrowthReportThird" id="CropGrowthReportThirdResult">
+        <result property="reportThirdId"    column="report_third_id"    />
+        <result property="landId"    column="land_id"    />
+        <result property="landName"    column="land_name"    />
+        <result property="zoneCount"    column="zone_count"    />
+        <result property="yieldEstimate"    column="yield_estimate"    />
+        <result property="yieldReducePercent"    column="yield_reduce_percent"    />
+        <result property="surveyor"    column="surveyor"    />
+        <result property="surveyDate"    column="survey_date"    />
+        <result property="remark"    column="remark"    />
+        <result property="companyId"    column="company_id"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <collection property="zones" ofType="CropGrowthReportThirdZone">
+            <id property="zoneId" column="zone_id" />
+            <result property="reportThirdId" column="report_third_id" />
+            <result property="zoneName" column="zone_name" />
+            <result property="totalPlants" column="total_plants" />
+            <result property="emptyStalks" column="empty_stalks" />
+            <result property="naturalDisaster" column="natural_disaster" />
+            <result property="pestDisease" column="pest_disease" />
+            <result property="fertilizerEffect" column="fertilizer_effect" />
+            <result property="sortOrder" column="sort_order" />
+        </collection>
+    </resultMap>
+
+    <sql id="selectCropGrowthReportThirdVo">
+        select r.report_third_id, r.land_id, r.land_name, r.zone_count, r.yield_estimate, r.yield_reduce_percent, r.surveyor, r.survey_date, r.remark, r.company_id, r.del_flag, r.create_by, r.create_time, r.update_by, r.update_time
+        from crop_growth_report_third r
+    </sql>
+
+    <select id="selectCropGrowthReportThirdList" parameterType="CropGrowthReportThird" resultMap="CropGrowthReportThirdResult">
+        <include refid="selectCropGrowthReportThirdVo"/>
+        <where>  
+            r.del_flag = '0'
+            <if test="companyId != null">
+                AND r.company_id = #{companyId}
+            </if>
+            <if test="landName != null and landName != ''">
+                AND r.land_name like concat('%', #{landName}, '%')
+            </if>
+        </where>
+        order by r.report_third_id desc
+    </select>
+    
+    <select id="selectCropGrowthReportThirdById" parameterType="Long" resultMap="CropGrowthReportThirdResult">
+        select r.report_third_id, r.land_id, r.land_name, r.zone_count, r.yield_estimate, r.yield_reduce_percent, r.surveyor, r.survey_date, r.remark, r.company_id, r.del_flag, r.create_by, r.create_time, r.update_by, r.update_time,
+               z.zone_id, z.report_third_id, z.zone_name, z.total_plants, z.empty_stalks, z.natural_disaster, z.pest_disease, z.fertilizer_effect, z.sort_order
+        from crop_growth_report_third r
+        left join crop_growth_report_third_zone z on r.report_third_id = z.report_third_id
+        where r.report_third_id = #{reportThirdId} and r.del_flag = '0'
+        order by z.sort_order
+    </select>
+        
+    <insert id="insertCropGrowthReportThird" parameterType="CropGrowthReportThird" useGeneratedKeys="true" keyProperty="reportThirdId">
+        insert into crop_growth_report_third
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="landId != null">land_id,</if>
+            <if test="landName != null and landName != ''">land_name,</if>
+            <if test="zoneCount != null">zone_count,</if>
+            <if test="yieldEstimate != null and yieldEstimate != ''">yield_estimate,</if>
+            <if test="yieldReducePercent != null">yield_reduce_percent,</if>
+            <if test="surveyor != null and surveyor != ''">surveyor,</if>
+            <if test="surveyDate != null">survey_date,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="companyId != null">company_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="landId != null">#{landId},</if>
+            <if test="landName != null and landName != ''">#{landName},</if>
+            <if test="zoneCount != null">#{zoneCount},</if>
+            <if test="yieldEstimate != null and yieldEstimate != ''">#{yieldEstimate},</if>
+            <if test="yieldReducePercent != null">#{yieldReducePercent},</if>
+            <if test="surveyor != null and surveyor != ''">#{surveyor},</if>
+            <if test="surveyDate != null">#{surveyDate},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="companyId != null">#{companyId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCropGrowthReportThird" parameterType="CropGrowthReportThird">
+        update crop_growth_report_third
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="landId != null">land_id = #{landId},</if>
+            <if test="landName != null and landName != ''">land_name = #{landName},</if>
+            <if test="zoneCount != null">zone_count = #{zoneCount},</if>
+            <if test="yieldEstimate != null and yieldEstimate != ''">yield_estimate = #{yieldEstimate},</if>
+            <if test="yieldReducePercent != null">yield_reduce_percent = #{yieldReducePercent},</if>
+            <if test="surveyor != null and surveyor != ''">surveyor = #{surveyor},</if>
+            <if test="surveyDate != null">survey_date = #{surveyDate},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+        </trim>
+        where report_third_id = #{reportThirdId}
+    </update>
+
+    <delete id="deleteCropGrowthReportThirdById" parameterType="Long">
+        delete from crop_growth_report_third where report_third_id = #{reportThirdId}
+    </delete>
+
+    <delete id="deleteCropGrowthReportThirdByIds" parameterType="String">
+        delete from crop_growth_report_third where report_third_id in 
+        <foreach item="reportThirdId" collection="array" open="(" separator="," close=")">
+            #{reportThirdId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteCropGrowthReportThirdZoneByParentId" parameterType="Long">
+        delete from crop_growth_report_third_zone where report_third_id = #{reportThirdId}
+    </delete>
+
+    <delete id="deleteCropGrowthReportThirdZone" parameterType="Long">
+        delete from crop_growth_report_third_zone where zone_id in 
+        <foreach item="zoneId" collection="array" open="(" separator="," close=")">
+            #{zoneId}
+        </foreach>
+    </delete>
+
+    <insert id="insertCropGrowthReportThirdZone" parameterType="CropGrowthReportThirdZone" useGeneratedKeys="true" keyProperty="zoneId">
+        insert into crop_growth_report_third_zone
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="reportThirdId != null">report_third_id,</if>
+            <if test="zoneName != null and zoneName != ''">zone_name,</if>
+            <if test="totalPlants != null">total_plants,</if>
+            <if test="emptyStalks != null">empty_stalks,</if>
+            <if test="naturalDisaster != null and naturalDisaster != ''">natural_disaster,</if>
+            <if test="pestDisease != null and pestDisease != ''">pest_disease,</if>
+            <if test="fertilizerEffect != null and fertilizerEffect != ''">fertilizer_effect,</if>
+            <if test="sortOrder != null">sort_order,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="reportThirdId != null">#{reportThirdId},</if>
+            <if test="zoneName != null and zoneName != ''">#{zoneName},</if>
+            <if test="totalPlants != null">#{totalPlants},</if>
+            <if test="emptyStalks != null">#{emptyStalks},</if>
+            <if test="naturalDisaster != null and naturalDisaster != ''">#{naturalDisaster},</if>
+            <if test="pestDisease != null and pestDisease != ''">#{pestDisease},</if>
+            <if test="fertilizerEffect != null and fertilizerEffect != ''">#{fertilizerEffect},</if>
+            <if test="sortOrder != null">#{sortOrder},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCropGrowthReportThirdZone" parameterType="CropGrowthReportThirdZone">
+        update crop_growth_report_third_zone
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="reportThirdId != null">report_third_id = #{reportThirdId},</if>
+            <if test="zoneName != null and zoneName != ''">zone_name = #{zoneName},</if>
+            <if test="totalPlants != null">total_plants = #{totalPlants},</if>
+            <if test="emptyStalks != null">empty_stalks = #{emptyStalks},</if>
+            <if test="naturalDisaster != null and naturalDisaster != ''">natural_disaster = #{naturalDisaster},</if>
+            <if test="pestDisease != null and pestDisease != ''">pest_disease = #{pestDisease},</if>
+            <if test="fertilizerEffect != null and fertilizerEffect != ''">fertilizer_effect = #{fertilizerEffect},</if>
+            <if test="sortOrder != null">sort_order = #{sortOrder},</if>
+        </trim>
+        where zone_id = #{zoneId}
+    </update>
+</mapper>

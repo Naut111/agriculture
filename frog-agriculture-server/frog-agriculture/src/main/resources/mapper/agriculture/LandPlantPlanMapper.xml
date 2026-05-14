@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.agriculture.mapper.LandPlantPlanMapper">
+    
+    <resultMap type="LandPlantPlan" id="LandPlantPlanResult">
+        <result property="planId"    column="plan_id"    />
+        <result property="landId"    column="land_id"    />
+        <result property="landName"    column="land_name"    />
+        <result property="germplasmId"    column="germplasm_id"    />
+        <result property="varietyName"    column="variety_name"    />
+        <result property="plantMode"    column="plant_mode"    />
+        <result property="plantDensity"    column="plant_density"    />
+        <result property="rowSpacing"    column="row_spacing"    />
+        <result property="plantSpacing"    column="plant_spacing"    />
+        <result property="sowingDepth"    column="sowing_depth"    />
+        <result property="dripDepth"    column="drip_depth"    />
+        <result property="baseFertilizer"    column="base_fertilizer"    />
+        <result property="oralFertilizer"    column="oral_fertilizer"    />
+        <result property="plantImages"    column="plant_images"    />
+        <result property="remark"    column="remark"    />
+        <result property="companyId"    column="company_id"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectLandPlantPlanVo">
+        select plan_id, land_id, land_name, germplasm_id, variety_name, plant_mode, plant_density, row_spacing, plant_spacing, sowing_depth, drip_depth, base_fertilizer, oral_fertilizer, plant_images, remark, company_id, del_flag, create_by, create_time, update_by, update_time from land_plant_plan
+    </sql>
+
+    <select id="selectLandPlantPlanList" parameterType="LandPlantPlan" resultMap="LandPlantPlanResult">
+        <include refid="selectLandPlantPlanVo"/>
+        <where>  
+            del_flag = '0'
+            <if test="landId != null"> AND land_id = #{landId}</if>
+            <if test="landName != null and landName != ''"> AND land_name like concat('%', #{landName}, '%')</if>
+            <if test="germplasmId != null"> AND germplasm_id = #{germplasmId}</if>
+            <if test="plantMode != null and plantMode != ''"> AND plant_mode = #{plantMode}</if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+    
+    <select id="selectLandPlantPlanById" parameterType="Long" resultMap="LandPlantPlanResult">
+        <include refid="selectLandPlantPlanVo"/>
+        where plan_id = #{planId}
+    </select>
+    
+    <insert id="insertLandPlantPlan" parameterType="LandPlantPlan" useGeneratedKeys="true" keyProperty="planId">
+        insert into land_plant_plan
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="landId != null">land_id,</if>
+            <if test="landName != null and landName != ''">land_name,</if>
+            <if test="germplasmId != null">germplasm_id,</if>
+            <if test="varietyName != null and varietyName != ''">variety_name,</if>
+            <if test="plantMode != null and plantMode != ''">plant_mode,</if>
+            <if test="plantDensity != null">plant_density,</if>
+            <if test="rowSpacing != null">row_spacing,</if>
+            <if test="plantSpacing != null">plant_spacing,</if>
+            <if test="sowingDepth != null">sowing_depth,</if>
+            <if test="dripDepth != null">drip_depth,</if>
+            <if test="baseFertilizer != null">base_fertilizer,</if>
+            <if test="oralFertilizer != null">oral_fertilizer,</if>
+            <if test="plantImages != null and plantImages != ''">plant_images,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="companyId != null">company_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="landId != null">#{landId},</if>
+            <if test="landName != null and landName != ''">#{landName},</if>
+            <if test="germplasmId != null">#{germplasmId},</if>
+            <if test="varietyName != null and varietyName != ''">#{varietyName},</if>
+            <if test="plantMode != null and plantMode != ''">#{plantMode},</if>
+            <if test="plantDensity != null">#{plantDensity},</if>
+            <if test="rowSpacing != null">#{rowSpacing},</if>
+            <if test="plantSpacing != null">#{plantSpacing},</if>
+            <if test="sowingDepth != null">#{sowingDepth},</if>
+            <if test="dripDepth != null">#{dripDepth},</if>
+            <if test="baseFertilizer != null">#{baseFertilizer},</if>
+            <if test="oralFertilizer != null">#{oralFertilizer},</if>
+            <if test="plantImages != null and plantImages != ''">#{plantImages},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="companyId != null">#{companyId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLandPlantPlan" parameterType="LandPlantPlan">
+        update land_plant_plan
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="landId != null">land_id = #{landId},</if>
+            <if test="landName != null and landName != ''">land_name = #{landName},</if>
+            <if test="germplasmId != null">germplasm_id = #{germplasmId},</if>
+            <if test="varietyName != null and varietyName != ''">variety_name = #{varietyName},</if>
+            <if test="plantMode != null and plantMode != ''">plant_mode = #{plantMode},</if>
+            <if test="plantDensity != null">plant_density = #{plantDensity},</if>
+            <if test="rowSpacing != null">row_spacing = #{rowSpacing},</if>
+            <if test="plantSpacing != null">plant_spacing = #{plantSpacing},</if>
+            <if test="sowingDepth != null">sowing_depth = #{sowingDepth},</if>
+            <if test="dripDepth != null">drip_depth = #{dripDepth},</if>
+            <if test="baseFertilizer != null">base_fertilizer = #{baseFertilizer},</if>
+            <if test="oralFertilizer != null">oral_fertilizer = #{oralFertilizer},</if>
+            <if test="plantImages != null and plantImages != ''">plant_images = #{plantImages},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+        </trim>
+        where plan_id = #{planId}
+    </update>
+
+    <delete id="deleteLandPlantPlanById" parameterType="Long">
+        update land_plant_plan set del_flag = '2' where plan_id = #{planId}
+    </delete>
+
+    <delete id="deleteLandPlantPlanByIds" parameterType="String">
+        update land_plant_plan set del_flag = '2' where plan_id in 
+        <foreach item="planId" collection="array" open="(" separator="," close=")">
+            #{planId}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.agriculture.mapper.LandTillageFertilizationMapper">
+    
+    <resultMap type="LandTillageFertilization" id="LandTillageFertilizationResult">
+        <result property="tillageFertilizationId"    column="tillage_fertilization_id"    />
+        <result property="landId"    column="land_id"    />
+        <result property="landName"    column="land_name"    />
+        <result property="operationDateStart"    column="operation_date_start"    />
+        <result property="operationDateEnd"    column="operation_date_end"    />
+        <result property="tillageDepth"    column="tillage_depth"    />
+        <result property="tillageDepthActual"    column="tillage_depth_actual"    />
+        <result property="fertilizationDepth"    column="fertilization_depth"    />
+        <result property="fertilizationDepthActual"    column="fertilization_depth_actual"    />
+        <result property="fertilizerAmount"    column="fertilizer_amount"    />
+        <result property="isCompacting"    column="is_compacting"    />
+        <result property="compactingImages"    column="compacting_images"    />
+        <result property="operatorName"    column="operator_name"    />
+        <result property="operatorPhone"    column="operator_phone"    />
+        <result property="supervisorName"    column="supervisor_name"    />
+        <result property="tillageImages"    column="tillage_images"    />
+        <result property="fertilizationImages"    column="fertilization_images"    />
+        <result property="remark"    column="remark"    />
+        <result property="companyId"    column="company_id"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectLandTillageFertilizationVo">
+        select tillage_fertilization_id, land_id, land_name, operation_date_start, operation_date_end, tillage_depth, tillage_depth_actual, fertilization_depth, fertilization_depth_actual, fertilizer_amount, is_compacting, compacting_images, operator_name, operator_phone, supervisor_name, tillage_images, fertilization_images, remark, company_id, del_flag, create_by, create_time, update_by, update_time from land_tillage_fertilization
+    </sql>
+
+    <select id="selectLandTillageFertilizationList" parameterType="LandTillageFertilization" resultMap="LandTillageFertilizationResult">
+        <include refid="selectLandTillageFertilizationVo"/>
+        <where>  
+            del_flag = '0'
+            <if test="companyId != null">
+                AND company_id = #{companyId}
+            </if>
+            <if test="landName != null and landName != ''">
+                AND land_name like concat('%', #{landName}, '%')
+            </if>
+        </where>
+        order by tillage_fertilization_id desc
+    </select>
+    
+    <select id="selectLandTillageFertilizationById" parameterType="Long" resultMap="LandTillageFertilizationResult">
+        <include refid="selectLandTillageFertilizationVo"/>
+        where tillage_fertilization_id = #{tillageFertilizationId} and del_flag = '0'
+    </select>
+        
+    <insert id="insertLandTillageFertilization" parameterType="LandTillageFertilization" useGeneratedKeys="true" keyProperty="tillageFertilizationId">
+        insert into land_tillage_fertilization
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="landId != null">land_id,</if>
+            <if test="landName != null and landName != ''">land_name,</if>
+            <if test="operationDateStart != null">operation_date_start,</if>
+            <if test="operationDateEnd != null">operation_date_end,</if>
+            <if test="tillageDepth != null">tillage_depth,</if>
+            <if test="tillageDepthActual != null">tillage_depth_actual,</if>
+            <if test="fertilizationDepth != null">fertilization_depth,</if>
+            <if test="fertilizationDepthActual != null">fertilization_depth_actual,</if>
+            <if test="fertilizerAmount != null">fertilizer_amount,</if>
+            <if test="isCompacting != null and isCompacting != ''">is_compacting,</if>
+            <if test="compactingImages != null and compactingImages != ''">compacting_images,</if>
+            <if test="operatorName != null and operatorName != ''">operator_name,</if>
+            <if test="operatorPhone != null and operatorPhone != ''">operator_phone,</if>
+            <if test="supervisorName != null and supervisorName != ''">supervisor_name,</if>
+            <if test="tillageImages != null and tillageImages != ''">tillage_images,</if>
+            <if test="fertilizationImages != null and fertilizationImages != ''">fertilization_images,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="companyId != null">company_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="landId != null">#{landId},</if>
+            <if test="landName != null and landName != ''">#{landName},</if>
+            <if test="operationDateStart != null">#{operationDateStart},</if>
+            <if test="operationDateEnd != null">#{operationDateEnd},</if>
+            <if test="tillageDepth != null">#{tillageDepth},</if>
+            <if test="tillageDepthActual != null">#{tillageDepthActual},</if>
+            <if test="fertilizationDepth != null">#{fertilizationDepth},</if>
+            <if test="fertilizationDepthActual != null">#{fertilizationDepthActual},</if>
+            <if test="fertilizerAmount != null">#{fertilizerAmount},</if>
+            <if test="isCompacting != null and isCompacting != ''">#{isCompacting},</if>
+            <if test="compactingImages != null and compactingImages != ''">#{compactingImages},</if>
+            <if test="operatorName != null and operatorName != ''">#{operatorName},</if>
+            <if test="operatorPhone != null and operatorPhone != ''">#{operatorPhone},</if>
+            <if test="supervisorName != null and supervisorName != ''">#{supervisorName},</if>
+            <if test="tillageImages != null and tillageImages != ''">#{tillageImages},</if>
+            <if test="fertilizationImages != null and fertilizationImages != ''">#{fertilizationImages},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="companyId != null">#{companyId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLandTillageFertilization" parameterType="LandTillageFertilization">
+        update land_tillage_fertilization
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="landId != null">land_id = #{landId},</if>
+            <if test="landName != null and landName != ''">land_name = #{landName},</if>
+            <if test="operationDateStart != null">operation_date_start = #{operationDateStart},</if>
+            <if test="operationDateEnd != null">operation_date_end = #{operationDateEnd},</if>
+            <if test="tillageDepth != null">tillage_depth = #{tillageDepth},</if>
+            <if test="tillageDepthActual != null">tillage_depth_actual = #{tillageDepthActual},</if>
+            <if test="fertilizationDepth != null">fertilization_depth = #{fertilizationDepth},</if>
+            <if test="fertilizationDepthActual != null">fertilization_depth_actual = #{fertilizationDepthActual},</if>
+            <if test="fertilizerAmount != null">fertilizer_amount = #{fertilizerAmount},</if>
+            <if test="isCompacting != null and isCompacting != ''">is_compacting = #{isCompacting},</if>
+            <if test="compactingImages != null and compactingImages != ''">compacting_images = #{compactingImages},</if>
+            <if test="operatorName != null and operatorName != ''">operator_name = #{operatorName},</if>
+            <if test="operatorPhone != null and operatorPhone != ''">operator_phone = #{operatorPhone},</if>
+            <if test="supervisorName != null and supervisorName != ''">supervisor_name = #{supervisorName},</if>
+            <if test="tillageImages != null and tillageImages != ''">tillage_images = #{tillageImages},</if>
+            <if test="fertilizationImages != null and fertilizationImages != ''">fertilization_images = #{fertilizationImages},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+        </trim>
+        where tillage_fertilization_id = #{tillageFertilizationId}
+    </update>
+
+    <delete id="deleteLandTillageFertilizationById" parameterType="Long">
+        delete from land_tillage_fertilization where tillage_fertilization_id = #{tillageFertilizationId}
+    </delete>
+
+    <delete id="deleteLandTillageFertilizationByIds" parameterType="String">
+        delete from land_tillage_fertilization where tillage_fertilization_id in 
+        <foreach item="tillageFertilizationId" collection="array" open="(" separator="," close=")">
+            #{tillageFertilizationId}
+        </foreach>
+    </delete>
+</mapper>

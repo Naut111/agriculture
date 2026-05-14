@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frog.agriculture.mapper.CropGrowthReportFirstMapper">
+    
+    <resultMap type="CropGrowthReportFirst" id="CropGrowthReportFirstResult">
+        <result property="reportFirstId"    column="report_first_id"    />
+        <result property="landId"    column="land_id"    />
+        <result property="landName"    column="land_name"    />
+        <result property="groupCount"    column="group_count"    />
+        <result property="ridgeWidth"    column="ridge_width"    />
+        <result property="weedControlEffect"    column="weed_control_effect"    />
+        <result property="neatness"    column="neatness"    />
+        <result property="hasPestDisease"    column="has_pest_disease"    />
+        <result property="surveyor"    column="surveyor"    />
+        <result property="surveyDate"    column="survey_date"    />
+        <result property="remark"    column="remark"    />
+        <result property="images"    column="images"    />
+        <result property="companyId"    column="company_id"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <collection property="groups" ofType="CropGrowthReportFirstGroup">
+            <id property="groupId" column="group_id" />
+            <result property="reportFirstId" column="report_first_id" />
+            <result property="groupName" column="group_name" />
+            <result property="plantCountLeft" column="plant_count_left" />
+            <result property="plantCountRight" column="plant_count_right" />
+            <result property="sortOrder" column="sort_order" />
+        </collection>
+    </resultMap>
+
+    <sql id="selectCropGrowthReportFirstVo">
+        select r.report_first_id, r.land_id, r.land_name, r.group_count, r.ridge_width, r.weed_control_effect, r.neatness, r.has_pest_disease, r.surveyor, r.survey_date, r.remark, r.images, r.company_id, r.del_flag, r.create_by, r.create_time, r.update_by, r.update_time
+        from crop_growth_report_first r
+    </sql>
+
+    <select id="selectCropGrowthReportFirstList" parameterType="CropGrowthReportFirst" resultMap="CropGrowthReportFirstResult">
+        <include refid="selectCropGrowthReportFirstVo"/>
+        <where>  
+            r.del_flag = '0'
+            <if test="companyId != null">
+                AND r.company_id = #{companyId}
+            </if>
+            <if test="landName != null and landName != ''">
+                AND r.land_name like concat('%', #{landName}, '%')
+            </if>
+        </where>
+        order by r.report_first_id desc
+    </select>
+    
+    <select id="selectCropGrowthReportFirstById" parameterType="Long" resultMap="CropGrowthReportFirstResult">
+        select r.report_first_id, r.land_id, r.land_name, r.group_count, r.ridge_width, r.weed_control_effect, r.neatness, r.has_pest_disease, r.surveyor, r.survey_date, r.remark, r.images, r.company_id, r.del_flag, r.create_by, r.create_time, r.update_by, r.update_time,
+               g.group_id, g.report_first_id, g.group_name, g.plant_count_left, g.plant_count_right, g.sort_order
+        from crop_growth_report_first r
+        left join crop_growth_report_first_group g on r.report_first_id = g.report_first_id
+        where r.report_first_id = #{reportFirstId} and r.del_flag = '0'
+        order by g.sort_order
+    </select>
+        
+    <insert id="insertCropGrowthReportFirst" parameterType="CropGrowthReportFirst" useGeneratedKeys="true" keyProperty="reportFirstId">
+        insert into crop_growth_report_first
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="landId != null">land_id,</if>
+            <if test="landName != null and landName != ''">land_name,</if>
+            <if test="groupCount != null">group_count,</if>
+            <if test="ridgeWidth != null">ridge_width,</if>
+            <if test="weedControlEffect != null and weedControlEffect != ''">weed_control_effect,</if>
+            <if test="neatness != null and neatness != ''">neatness,</if>
+            <if test="hasPestDisease != null and hasPestDisease != ''">has_pest_disease,</if>
+            <if test="surveyor != null and surveyor != ''">surveyor,</if>
+            <if test="surveyDate != null">survey_date,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="images != null and images != ''">images,</if>
+            <if test="companyId != null">company_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="landId != null">#{landId},</if>
+            <if test="landName != null and landName != ''">#{landName},</if>
+            <if test="groupCount != null">#{groupCount},</if>
+            <if test="ridgeWidth != null">#{ridgeWidth},</if>
+            <if test="weedControlEffect != null and weedControlEffect != ''">#{weedControlEffect},</if>
+            <if test="neatness != null and neatness != ''">#{neatness},</if>
+            <if test="hasPestDisease != null and hasPestDisease != ''">#{hasPestDisease},</if>
+            <if test="surveyor != null and surveyor != ''">#{surveyor},</if>
+            <if test="surveyDate != null">#{surveyDate},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="images != null and images != ''">#{images},</if>
+            <if test="companyId != null">#{companyId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCropGrowthReportFirst" parameterType="CropGrowthReportFirst">
+        update crop_growth_report_first
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="landId != null">land_id = #{landId},</if>
+            <if test="landName != null and landName != ''">land_name = #{landName},</if>
+            <if test="groupCount != null">group_count = #{groupCount},</if>
+            <if test="ridgeWidth != null">ridge_width = #{ridgeWidth},</if>
+            <if test="weedControlEffect != null and weedControlEffect != ''">weed_control_effect = #{weedControlEffect},</if>
+            <if test="neatness != null and neatness != ''">neatness = #{neatness},</if>
+            <if test="hasPestDisease != null and hasPestDisease != ''">has_pest_disease = #{hasPestDisease},</if>
+            <if test="surveyor != null and surveyor != ''">surveyor = #{surveyor},</if>
+            <if test="surveyDate != null">survey_date = #{surveyDate},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+            <if test="images != null and images != ''">images = #{images},</if>
+        </trim>
+        where report_first_id = #{reportFirstId}
+    </update>
+
+    <delete id="deleteCropGrowthReportFirstById" parameterType="Long">
+        delete from crop_growth_report_first where report_first_id = #{reportFirstId}
+    </delete>
+
+    <delete id="deleteCropGrowthReportFirstByIds" parameterType="String">
+        delete from crop_growth_report_first where report_first_id in 
+        <foreach item="reportFirstId" collection="array" open="(" separator="," close=")">
+            #{reportFirstId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteCropGrowthReportFirstGroupByParentId" parameterType="Long">
+        delete from crop_growth_report_first_group where report_first_id = #{reportFirstId}
+    </delete>
+
+    <delete id="deleteCropGrowthReportFirstGroup" parameterType="Long">
+        delete from crop_growth_report_first_group where group_id in 
+        <foreach item="groupId" collection="array" open="(" separator="," close=")">
+            #{groupId}
+        </foreach>
+    </delete>
+
+    <insert id="insertCropGrowthReportFirstGroup" parameterType="CropGrowthReportFirstGroup" useGeneratedKeys="true" keyProperty="groupId">
+        insert into crop_growth_report_first_group
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="reportFirstId != null">report_first_id,</if>
+            <if test="groupName != null and groupName != ''">group_name,</if>
+            <if test="plantCountLeft != null">plant_count_left,</if>
+            <if test="plantCountRight != null">plant_count_right,</if>
+            <if test="sortOrder != null">sort_order,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="reportFirstId != null">#{reportFirstId},</if>
+            <if test="groupName != null and groupName != ''">#{groupName},</if>
+            <if test="plantCountLeft != null">#{plantCountLeft},</if>
+            <if test="plantCountRight != null">#{plantCountRight},</if>
+            <if test="sortOrder != null">#{sortOrder},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCropGrowthReportFirstGroup" parameterType="CropGrowthReportFirstGroup">
+        update crop_growth_report_first_group
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="reportFirstId != null">report_first_id = #{reportFirstId},</if>
+            <if test="groupName != null and groupName != ''">group_name = #{groupName},</if>
+            <if test="plantCountLeft != null">plant_count_left = #{plantCountLeft},</if>
+            <if test="plantCountRight != null">plant_count_right = #{plantCountRight},</if>
+            <if test="sortOrder != null">sort_order = #{sortOrder},</if>
+        </trim>
+        where group_id = #{groupId}
+    </update>
+</mapper>
